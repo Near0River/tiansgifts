@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday gift for an asshole</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg, #f1f3f5 0%, #dee2e6 50%, #e9ecef 100%);
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+overflow-x: hidden;
+position: relative;
+color: #212529;
+}
+.bg-element {
+position: absolute;
+pointer-events: none;
+z-index: 0;
+animation: floatSlow 8s infinite ease-in-out;
+color: #868e96;
+filter: drop-shadow(0 2px 5px rgba(33, 37, 41, 0.15));
+}
+@keyframes floatSlow {
+0% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+50% { transform: translateY(-25px) rotate(10deg); opacity: 1; }
+100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+}
+.card-wrapper {
+position: relative;
+z-index: 10;
+max-width: 520px;
+width: 100%;
+padding: 4px;
+border-radius: 28px;
+background: linear-gradient(135deg, #ced4da, #adb5bd, #495057);
+box-shadow: 0 15px 35px rgba(33, 37, 41, 0.15), 0 0 20px rgba(173, 181, 189, 0.4);
+}
+.card {
+background: #ffffff;
+border-radius: 24px;
+padding: 45px 35px;
+width: 100%;
+text-align: center;
+position: relative;
+border: 1px solid rgba(33, 37, 41, 0.08);
+}
+.card::before, .card::after {
+content: "✦";
+position: absolute;
+font-size: 1.5rem;
+color: #495057;
+}
+.card::before { top: 12px; left: 16px; }
+.card::after { bottom: 12px; right: 16px; }
+h1 {
+font-family: 'Sacramento', cursive;
+font-size: 3.2rem;
+color: #212529;
+margin-bottom: 8px;
+}
+p.subtitle {
+font-size: 0.95rem;
+color: #343a40;
+margin-bottom: 25px;
+font-style: italic;
+font-weight: 500;
+}
+.question-number {
+font-family: 'Cinzel', serif;
+font-size: 0.9rem;
+font-weight: 700;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: #495057;
+margin-bottom: 12px;
+}
+.question-text {
+font-size: 1.3rem;
+font-weight: 600;
+color: #212529;
+margin-bottom: 28px;
+line-height: 1.4;
+}
+.options-grid {
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+.btn-option {
+background: #ced4da;
+border: 2px solid #495057;
+color: #212529;
+padding: 16px 22px;
+font-size: 1.05rem;
+font-weight: 600;
+border-radius: 16px;
+cursor: pointer;
+transition: all 0.3s ease;
+outline: none;
+font-family: 'Poppins', sans-serif;
+box-shadow: 0 4px 10px rgba(73, 80, 87, 0.15);
+}
+.btn-option:hover {
+background: #343a40;
+color: #ffffff;
+border-color: #343a40;
+transform: translateY(-3px);
+box-shadow: 0 8px 20px rgba(52, 58, 64, 0.25);
+}
+.btn-option:active {
+transform: translateY(0);
+}
+.open-input {
+width: 100%;
+padding: 16px 20px;
+font-size: 1.05rem;
+font-family: 'Poppins', sans-serif;
+border: 2px solid #495057;
+border-radius: 16px;
+outline: none;
+background: #fcfcfc;
+color: #212529;
+margin-bottom: 16px;
+transition: border-color 0.3s ease;
+}
+.open-input:focus {
+border-color: #343a40;
+background: #ffffff;
+}
+.feedback-toast {
+position: fixed;
+top: 25px;
+left: 50%;
+transform: translateX(-50%) translateY(-100px);
+padding: 16px 32px;
+border-radius: 50px;
+font-weight: 600;
+font-size: 1.15rem;
+color: white;
+box-shadow: 0 10px 30px rgba(33,37,41,0.2);
+z-index: 1000;
+opacity: 0;
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+pointer-events: none;
+}
+.feedback-toast.show {
+transform: translateX(-50%) translateY(0);
+opacity: 1;
+}
+.feedback-toast.correct { background: #343a40; color: #ffffff; }
+.feedback-toast.wrong { background: #868e96; color: #ffffff; }
+.feedback-toast.neutral { background: #343a40; color: #ced4da; border: 1px solid #ced4da; }
+.completion-icon {
+color: #495057;
+font-size: 4.5rem;
+margin-bottom: 15px;
+animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+0% { transform: scale(1); }
+50% { transform: scale(1.12); }
+100% { transform: scale(1); }
+}
+.hidden { display: none !important; }
+.progress-bar-container {
+width: 100%;
+height: 10px;
+background: #dee2e6;
+border-radius: 10px;
+margin-bottom: 30px;
+overflow: hidden;
+}
+.progress-bar {
+height: 100%;
+width: 0%;
+background: linear-gradient(90deg, #495057, #ced4da);
+transition: width 0.3s ease;
+border-radius: 10px;
+}
+.heart-wrapper {
+margin-top: 20px;
+cursor: pointer;
+display: inline-block;
+transition: transform 0.3s ease;
+}
+.heart-wrapper:hover { transform: scale(1.08); }
+.heart-icon {
+color: #495057;
+font-size: 5rem;
+animation: pulseHeart 1.3s infinite ease-in-out;
+filter: drop-shadow(0 4px 10px rgba(73, 80, 87, 0.3));
+}
+@keyframes pulseHeart {
+0% { transform: scale(1); }
+14% { transform: scale(1.15); }
+28% { transform: scale(1); }
+42% { transform: scale(1.15); }
+70% { transform: scale(1); }
+}
+.heart-label {
+font-size: 1.05rem;
+font-weight: 600;
+color: #343a40;
+margin-top: 8px;
+font-style: italic;
+}
+.card-wrapper.wide { max-width: 680px; }
+.letter-view { text-align: left; padding-top: 10px; }
+.letter-view h1 { text-align: center; font-size: 3.4rem; margin-bottom: 6px; }
+.divider { text-align: center; color: #868e96; letter-spacing: 3px; margin-bottom: 32px; }
+.letter p { font-size: 1rem; font-weight: 400; line-height: 1.85; color: #343a40; margin-bottom: 22px; }
+.letter p.closing { font-weight: 600; }
+.signature { margin-top: 36px; text-align: right; font-family: 'Sacramento', cursive; font-size: 1.9rem; color: #212529; line-height: 1.4; }
+.signature span { display: block; }
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop preload="auto">
+<source src="https://www.dropbox.com/scl/fi/1waczcfty6rrafl0mpvno/Mrs-Magic-Strings-Version.mp3?rlkey=nkujue2hqapyr24dc0xqalie0&dl=1" type="audio/mpeg">
+</audio>
+<div class="bg-element" style="top: 8%; left: 6%; font-size: 32px; animation-duration: 9s;">‧₊˚✦‧₊˚</div>
+<div class="bg-element" style="top: 75%; left: 8%; font-size: 30px; animation-duration: 7s;">𓍼</div>
+<div class="bg-element" style="top: 15%; right: 8%; font-size: 32px; animation-duration: 8s;">✘</div>
+<div class="bg-element" style="top: 82%; right: 10%; font-size: 34px; animation-duration: 10s;">.✦.</div>
+<div id="feedbackToast" class="feedback-toast"></div>
+<div class="card-wrapper">
+<div class="card">
+<div id="progressContainer" class="progress-bar-container">
+<div id="progressBar" class="progress-bar"></div>
+</div>
+<div id="startView">
+<h1>Birthday gift for an asshole</h1>
+<p class="subtitle">before getting your gift let's see if you actually listen to me</p>
+<button type="button" class="btn-option" style="background: #343a40; color: #ffffff; border: none; width: 100%;" onclick="startQuiz()">Start</button>
+</div>
+<div id="quizView" class="hidden">
+<div id="questionNumber" class="question-number">Question 1 of 30</div>
+<div id="questionText" class="question-text">Where am I from?</div>
+<div id="optionsGrid" class="options-grid"></div>
+</div>
+<div id="endView" class="hidden">
+<div class="completion-icon">✦𓍼✦</div>
+<h1>I'll know how you did asshole</h1>
+<p class="subtitle">here's your gift tho</p>
+<div class="heart-wrapper" onclick="goToLetter()">
+<div class="heart-icon">✦</div>
+<div class="heart-label">── .✦ Click here dumbass ✦. ──</div>
+</div>
+</div>
+<div id="letterView" class="letter-view hidden">
+<h1>For my dear Tian</h1>
+<div class="divider">── .✦ ✦. ──</div>
+<div class="letter">
+<p>Hellow my dear stupid asshole, today is your birthday and you'll probably be surprised by me not texting you at midnight or not blasting you with messages in the morning, but I really feel like that's not something that would suit you, so i decided to write a letter for you. Call it a birthday letter, a love letter, or even a convo, I'm not really sure of what it is. But what I'm sure about is that you deserve every bit of the gift I tried my best to make even with how busy I've been.</p>
+
+<p>I'd like to start off apologizing if I sometimes end up being annoying or just too much, I know I'm quite loud of a person but I'm really not like this with everyone, especially not lately. I'm the kind of person who's afraid to even speak to a cashier in a supermarket, and you're aware of that already. The reason I've always been so excited to talk to you since the day we met is that is that I've always felt understood around you. Of course you're not the most present person ever, and that sometimes is difficult to deal with, but nothing about the way you are stopped me from falling for you.</p>
+
+<p>The world has been unbelievably cruel to you, made you lose people, disappointed you and changed you in a way that you didn't deserve. Now you even have some crazy asshole obsessed with you (in the bad way, the good way would be you being my crazy asshole obsessed with me), which you really didn't deserve, everything has been so cruel to you for no reason. I really want to be different, and the fun part is that it's not even that difficult to me.</p>
+
+<p>I don't mind waiting for you, and sure I might be sad when you're gone for a long time, or just gone in general. You have no idea how much I crave your presence every single day, and there's not a single second where I don't end up thinking of you.</p>
+
+<p>I had to spend an ungodly amount of time to learn how to make this whole quiz thing, I don't even remember when'd I start working on it. But knowing you might even slightly makes it so worth it to me, and that's how I think of every single thing. Waiting for you is worth it because I'll get to spend time with the one I'm so in love with, and trying so hard at everything knowing I might end up holding you someday makes it worth it as well.</p>
+
+<p>I might not be as important to you, as you did try to end yourself. But it's okay, I don't blame you for it, and I don't love you any less than before because of it. I just hope someday you'll wonder how can I love you this much, and finally realize how precious you are. Even if you ended up being gone for months, you'd still find me waiting for you just where you left me my sweetest asshole.</p>
+
+<p>So, if you still hold the idea of me giving up on you at some point, you better drop it. I'll never ever stop loving you, wishing you as the one I can spend the rest of my time with and wanting to make life even a little less heavy for you. And if you really won't end up falling for me, then I'll cherish that I was able to meet someone I could love this much without ever giving up. I'd love to keep you all to myself tho, so I hope you'll love me before I die.</p>
+
+<p>I wonder if you still remember the day we met, if you did not answer correctly, it was May 31. We both were pretty different back then, we spent some time knowing more about each other, and you were after the one you loved so dearly, having dreams about her and mentioning her quite often. I wasn't doing the best either, as I used to care so much more about leaving people. We were both pretty miserable, and deciding if we got better or not is up to you.</p>
+
+<p>Something I always knew is you're not what's considered normal, and so am I. I've always wanted to change that, I wanted to be perfect for everyone, I wanted to be helpful, I wanted to be useful. What I care about now is being perfect for you. being loved by you. Being wanted by you. Being craved by you. None of that means you have to do it the same way as me, it just means i want you to love me, i want you to need me. I want to end this before it bores you, so I'll finish with saying I love you so much Tian, and yes I'll keep complaining and missing you when you're gone, but I'll never stop being there for you when you're back to me.</p>
+
+<p>I love you so so much, I hope you enjoyed this little gift I worked so hard on, I hope you liked the letter I poured every thought into, I hope you had fun remembering the time when we first met, and of course I hope you'll love me more and more Tian you evil thing.</p>
+
+<p>Happy birthday my sweetest corpse, I'm glad I get to be here on this day, and you should be glad too fucking idiot, be happy you lived.</p>
+
+<p>I hope you'll have the best day ever, and that you'll someday be happier (hopefully with me by your side)</p>
+
+<p class="closing">With a loooot of love,</p>
+</div>
+<div class="signature">
+<span>Yours (forever and ever and after)</span>
+<span>Nate</span>
+</div>
+
+</div>
+</div>
+</div>
+<script>
+
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.5;
+
+const rawQuestions = [
+{ question: "Where am I from?", type: "multiple", options: ["Italy", "Spain", "France"], correct: ["Italy"] },
+{ question: "When's my birthday?", type: "multiple", options: ["February 27", "March 15", "October 10"], correct: ["February 27"] },
+{ question: "What color are my eyes?", type: "multiple", options: ["Green", "Brown", "Blue"], correct: ["Green"] },
+{ question: "What's my favorite thing about your looks?", type: "multiple", options: ["Hair", "Smile", "Eyes"], correct: ["Eyes"] },
+{ question: "What's my favorite Skullgirls character?", type: "multiple", options: ["Dahlia", "Filia", "Valentine"], correct: ["Dahlia"] },
+{ question: "What's my fav song?", type: "multiple", options: ["Saccharine", "Waltz for the Dead Clown", "Super Psycho Love"], correct: ["Saccharine"] },
+{ question: "What's my favorite flower?", type: "multiple", options: ["Borage", "Rose", "Tulip"], correct: ["Borage"] },
+{ question: "Which pet do I have?", type: "multiple", options: ["A cat", "A dog", "A rabbit"], correct: ["A cat"] },
+{ question: "How many siblings do I have?", type: "multiple", options: ["1 and a step sibling", "2 siblings", "Only child"], correct: ["1 and a step sibling"] },
+{ question: "When did we meet?", type: "multiple", options: ["May 31", "June 12", "April 20"], correct: ["May 31"] },
+{ question: "What's my favorite color?", type: "multiple", options: ["Purple", "Blue", "Green"], correct: ["Purple"] },
+{ question: "What's the only Turkish sentence I can say?", type: "multiple", options: ["Seni seviyorum", "Teşekkür ederim", "Nasılsın"], correct: ["Seni seviyorum"] },
+{ question: "Who's my fav BSD character?", type: "multiple", options: ["Ranpo", "Francis", "Dazai"], correct: ["Ranpo"] },
+{ question: "What's my fav genre?", type: "multiple", options: ["Horror and Romance", "Comedy and Action", "Fantasy and Sci-fi"], correct: ["Horror and Romance"] },
+{ question: "What's my fav season?", type: "multiple", options: ["Autumn", "Spring", "Summer"], correct: ["Autumn"] },
+{ question: "What's my fav eye color?", type: "multiple", options: ["Amber", "Gray", "Violet"], correct: ["Amber"] },
+{ question: "What's my fav coffee drink?", type: "multiple", options: ["Mocha", "Latte", "Cappuccino"], correct: ["Mocha"] },
+{ question: "What's my fav tea?", type: "multiple", options: ["Green tea", "Black tea", "Matcha"], correct: ["Green tea"] },
+{ question: "What are my fav alcoholic drinks?", type: "multiple", options: ["Tequila, vodka, Baileys, gin", "Tequila, vodka, Baileys, rum", "Tequila, whiskey, Baileys, gin"], correct: ["Tequila, vodka, Baileys, gin"] },
+{ question: "Which field of studies am I in?", type: "multiple", options: ["Hospitality", "Psychology", "Graphic design"], correct: ["Hospitality"] },
+{ question: "What's something I'd want to share with you someday?", type: "multiple", options: ["Necklaces with each other's initial", "Necklaces with each other's blood", "Necklaces with each other's pics"], correct: ["Necklaces with each other's blood"] },
+{ question: "What's my fav movie?", type: "multiple", options: ["Every day", "The Fault in Our Stars", "Love, Rosie"], correct: ["Every day"] },
+{ question: "What's my fav anime?", type: "multiple", options: ["Erased", "Takopi's Original Sin", "Your Lie in April"], correct: ["Erased"] },
+{ question: "How tall am I?", type: "multiple", options: ["172", "176", "180"], correct: ["176"] },
+{ question: "What's my fav animal?", type: "multiple", options: ["Fox", "Wolf", "Raven"], correct: ["Fox"] },
+{ question: "What's my fav hair color?", type: "multiple", options: ["Redhead", "Brunette", "Blonde"], correct: ["Redhead"] },
+{ question: "What's my fav hair type?", type: "multiple", options: ["I don't have one", "Curly", "Straight"], correct: ["I don't have one"] },
+{ question: "Which places do I want to visit?", type: "multiple", options: ["Turkey, France and Japan", "Turkey, Romania and Japan", "Turkey, France and South Korea"], correct: ["Turkey, France and Japan"] },
+{ question: "Who am I in love with?", type: "multiple", options: ["You", "You", "Someone else"], correct: ["You"], dodge: "Someone else" }
+];
+
+const openEndedQuestion = { question: "What are some things I find romantic?", type: "open" };
+
+let questions = [];
+let currentQuestionIndex = 0;
+let userAnswers = [];
+let score = 0;
+
+function shuffleArray(array) {
+const arr = [...array];
+for (let i = arr.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[arr[i], arr[j]] = [arr[j], arr[i]];
+}
+return arr;
+}
+
+function startQuiz() {
+bgMusic.play().catch(e => console.log("Audio play blocked:", e));
+questions = [...shuffleArray(rawQuestions), openEndedQuestion];
+document.getElementById("startView").classList.add("hidden");
+document.getElementById("quizView").classList.remove("hidden");
+loadQuestion();
+}
+
+function loadQuestion() {
+const currentQ = questions[currentQuestionIndex];
+const progressPercent = (currentQuestionIndex / questions.length) * 100;
+document.getElementById("progressBar").style.width = progressPercent + "%";
+document.getElementById("questionNumber").innerText = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+document.getElementById("questionText").innerText = currentQ.question;
+const optionsGrid = document.getElementById("optionsGrid");
+optionsGrid.innerHTML = "";
+if (currentQ.type === "multiple") {
+const shuffledOptions = shuffleArray(currentQ.options);
+shuffledOptions.forEach(option => {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "btn-option";
+btn.innerText = option;
+if (currentQ.dodge === option) {
+btn.onclick = () => { btn.style.display = "none"; showToast("no you asshole", "wrong"); };
+} else {
+btn.onclick = () => selectOption(option);
+}
+optionsGrid.appendChild(btn);
+});
+} else if (currentQ.type === "open") {
+const input = document.createElement("input");
+input.type = "text";
+input.id = "openAnswerInput";
+input.className = "open-input";
+input.placeholder = "Type your answer here...";
+const submitBtn = document.createElement("button");
+submitBtn.type = "button";
+submitBtn.className = "btn-option";
+submitBtn.style.background = "#343a40";
+submitBtn.style.color = "#ffffff";
+submitBtn.innerText = "Submit Answer ✦";
+submitBtn.onclick = () => submitOpenAnswer();
+optionsGrid.appendChild(input);
+optionsGrid.appendChild(submitBtn);
+}
+}
+
+function selectOption(selectedOption) {
+const currentQ = questions[currentQuestionIndex];
+const isCorrect = currentQ.correct.includes(selectedOption);
+if (isCorrect) score++;
+userAnswers.push({
+question: currentQ.question,
+answer: selectedOption,
+isCorrect: isCorrect,
+type: "multiple"
+});
+showToast(isCorrect ? "ok ur right" : "aw... wrong...", isCorrect ? "correct" : "wrong");
+const buttons = document.querySelectorAll(".btn-option");
+buttons.forEach(btn => btn.disabled = true);
+setTimeout(() => { nextQuestion(); }, 1500);
+}
+
+function submitOpenAnswer() {
+const inputVal = document.getElementById("openAnswerInput").value.trim();
+if (!inputVal) return;
+userAnswers.push({
+question: questions[currentQuestionIndex].question,
+answer: inputVal,
+isCorrect: true,
+type: "open"
+});
+showToast("We'll see if you're right", "neutral");
+document.getElementById("openAnswerInput").disabled = true;
+const buttons = document.querySelectorAll(".btn-option");
+buttons.forEach(btn => btn.disabled = true);
+setTimeout(() => { nextQuestion(); }, 1800);
+}
+
+function showToast(message, statusClass) {
+const toast = document.getElementById("feedbackToast");
+toast.innerText = message;
+toast.className = `feedback-toast show ${statusClass}`;
+setTimeout(() => { toast.classList.remove("show"); }, 1600);
+}
+
+function nextQuestion() {
+currentQuestionIndex++;
+if (currentQuestionIndex < questions.length) {
+loadQuestion();
+} else {
+finishQuiz();
+}
+}
+
+function finishQuiz() {
+document.getElementById("progressBar").style.width = "100%";
+document.getElementById("quizView").classList.add("hidden");
+document.getElementById("progressContainer").classList.add("hidden");
+document.getElementById("endView").classList.remove("hidden");
+sendResults();
+}
+
+function goToLetter() {
+document.getElementById("endView").classList.add("hidden");
+document.getElementById("letterView").classList.remove("hidden");
+document.querySelector(".card-wrapper").classList.add("wide");
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function sendResults() {
+const data = { _subject: "Quiz results", score: `${score} / ${rawQuestions.length}` };
+userAnswers.forEach((item, idx) => {
+data[`Q${idx + 1}: ${item.question}`] = item.type === "open" ? item.answer : `${item.answer} ${item.isCorrect ? "✓" : "✘"}`;
+});
+fetch("https://formspree.io/f/maejleny", {
+method: "POST",
+headers: { "Content-Type": "application/json", "Accept": "application/json" },
+body: JSON.stringify(data)
+}).catch(err => console.error(err));
+}
+</script>
+</body>
+</html>
