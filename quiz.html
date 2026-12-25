@@ -384,7 +384,7 @@ const input = document.createElement("input");
 input.type = "text";
 input.id = "openAnswerInput";
 input.className = "open-input";
-input.placeholder = "Type your answer here...";
+input.placeholder = "type here asshole";
 const submitBtn = document.createElement("button");
 submitBtn.type = "button";
 submitBtn.className = "btn-option";
@@ -415,7 +415,10 @@ setTimeout(() => { nextQuestion(); }, 1500);
 
 function submitOpenAnswer() {
 const inputVal = document.getElementById("openAnswerInput").value.trim();
-if (!inputVal) return;
+if (!inputVal) {
+showToast("you have to write something first are you stupid", "wrong");
+return;
+}
 userAnswers.push({
 question: questions[currentQuestionIndex].question,
 answer: inputVal,
