@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas gift ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg, #f1f3f5 0%, #dee2e6 50%, #e9ecef 100%);
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+overflow-x: hidden;
+position: relative;
+color: #212529;
+}
+.bg-element {
+position: absolute;
+pointer-events: none;
+z-index: 0;
+color: #868e96;
+animation: floatSlow 8s infinite ease-in-out;
+filter: drop-shadow(0 2px 5px rgba(33, 37, 41, 0.15));
+}
+@keyframes floatSlow {
+0% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+50% { transform: translateY(-25px) rotate(10deg); opacity: 1; }
+100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+}
+.card-wrapper {
+position: relative;
+z-index: 10;
+max-width: 600px;
+width: 100%;
+padding: 4px;
+border-radius: 28px;
+background: linear-gradient(135deg, #ced4da, #adb5bd, #495057);
+box-shadow: 0 15px 35px rgba(33, 37, 41, 0.15), 0 0 20px rgba(173, 181, 189, 0.4);
+}
+.card {
+background: #ffffff;
+border-radius: 24px;
+padding: 45px 25px;
+width: 100%;
+text-align: center;
+position: relative;
+border: 1px solid rgba(33, 37, 41, 0.08);
+}
+.card::before, .card::after {
+content: "✦";
+position: absolute;
+font-size: 1.5rem;
+color: #495057;
+}
+.card::before { top: 12px; left: 16px; }
+.card::after { bottom: 12px; right: 16px; }
+h1 {
+font-family: 'Sacramento', cursive;
+font-size: 3.2rem;
+font-weight: 400;
+color: #212529;
+margin-bottom: 12px;
+}
+p.subtitle {
+font-size: 1.1rem;
+color: #343a40;
+margin-top: 15px;
+font-style: italic;
+font-weight: 500;
+}
+.letter-text {
+font-size: 0.92rem;
+line-height: 1.65;
+color: #343a40;
+text-align: left;
+white-space: pre-line;
+margin-bottom: 25px;
+max-height: 420px;
+overflow-y: auto;
+padding: 15px;
+background: #f8f9fa;
+border-radius: 16px;
+border: 1px solid #ced4da;
+}
+.open-input {
+width: 100%;
+padding: 16px 20px;
+font-size: 1.05rem;
+font-family: 'Poppins', sans-serif;
+border: 2px solid #495057;
+border-radius: 16px;
+outline: none;
+background: #fcfcfc;
+color: #212529;
+margin-bottom: 16px;
+transition: border-color 0.3s ease;
+}
+.open-input:focus {
+border-color: #343a40;
+background: #ffffff;
+}
+.btn-option {
+background: #343a40;
+color: #ffffff;
+border: 2px solid #343a40;
+padding: 16px 22px;
+font-size: 1.05rem;
+font-weight: 600;
+border-radius: 16px;
+cursor: pointer;
+transition: all 0.3s ease;
+outline: none;
+font-family: 'Poppins', sans-serif;
+width: 100%;
+box-shadow: 0 4px 10px rgba(52, 58, 64, 0.15);
+}
+.btn-option:hover {
+opacity: 0.9;
+transform: translateY(-3px);
+box-shadow: 0 8px 20px rgba(52, 58, 64, 0.25);
+}
+.btn-option:disabled {
+opacity: 0.5;
+cursor: default;
+transform: none;
+}
+.btn-back {
+display: inline-block;
+margin-top: 28px;
+background: #ced4da;
+border: 2px solid #495057;
+color: #212529;
+padding: 12px 26px;
+font-size: 1rem;
+font-weight: 600;
+border-radius: 16px;
+text-decoration: none;
+transition: all 0.3s ease;
+}
+.btn-back:hover {
+background: #343a40;
+color: #ffffff;
+border-color: #343a40;
+transform: translateY(-2px);
+}
+.feedback-toast {
+position: fixed;
+top: 25px;
+left: 50%;
+transform: translateX(-50%) translateY(-100px);
+padding: 16px 32px;
+border-radius: 50px;
+font-weight: 600;
+font-size: 1.15rem;
+color: white;
+box-shadow: 0 10px 30px rgba(33, 37, 41, 0.2);
+z-index: 1000;
+opacity: 0;
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+pointer-events: none;
+}
+.feedback-toast.show {
+transform: translateX(-50%) translateY(0);
+opacity: 1;
+}
+.feedback-toast.neutral {
+background: #343a40;
+color: #ced4da;
+border: 1px solid #ced4da;
+}
+.completion-icon {
+font-size: 4.5rem;
+margin-bottom: 15px;
+color: #495057;
+animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+0% { transform: scale(1); }
+50% { transform: scale(1.12); }
+100% { transform: scale(1); }
+}
+.hidden { display: none !important; }
+</style>
+</head>
+<body onclick="playAudioOnFirstClick()">
+<audio id="bgMusic" loop preload="auto">
+<source src="songs/bloodandblacklace.mp3" type="audio/mpeg">
+</audio>
+<div class="bg-element" style="top: 8%; left: 6%; font-size: 32px; animation-duration: 9s;">‧₊˚✦‧₊˚</div>
+<div class="bg-element" style="top: 75%; left: 8%; font-size: 30px; animation-duration: 7s;">𓍼</div>
+<div class="bg-element" style="top: 15%; right: 8%; font-size: 32px; animation-duration: 8s;">✘</div>
+<div class="bg-element" style="top: 82%; right: 10%; font-size: 34px; animation-duration: 10s;">.✦.</div>
+<div id="feedbackToast" class="feedback-toast"></div>
+<div class="card-wrapper">
+<div class="card">
+<div id="letterView">
+<h1>Christmas gift ✦</h1>
+<div class="letter-text">Hello my sweet Tian, before before you start reading this, I want to say merry Christmas to you, I'm sososososo happy I get to spend it with you in my life and I hope we can keep spending Christmases(?) (is that how you spell it???) forever and ever and ever, anyway I just want you to know I love you so much and you're pretty much the person I ever tried my hardest with, which you totally deserve so shut the fuck up and don't even think about saying you don't deserve it.
+
+Anyway I'm sorry if sometimes I'm too much, show too much affection or push things over what I should, but I believe you're aware of how much I love you so that's the reason I act the way I do. I'm sorry if I ever annoyed you too much or the opposite, weren't there when you needed it. I want you to know I really want you to love me, I care about you so much and I really am trying my best not to let you down or disappoint you.
+
+Despite all your flaws that you hate so much, I consider you perfect, and the same way I accept anything about you I believe you're so amazing too, no one ever chose to accept me or forgave me despite everything, so I want to thank you for that. Honestly not even the closest people have done that before, not even people I've been in relationships with. I still don't know why you chose to stick with me, I know I do seem naive and dumb, and in a way I mostly am, but I'm not the best of people either so I really have no clue on why you'd still accept me, I know you can understand the way I am pretty well, but even then I really don't get how could I deserve someone as amazing as you.
+
+I keep wondering if you'll ever truly love me cause sometimes you show it, but most of the timeyou don't and so that's a but confusing, everything about you is confusing and I love it, I love you, but sometimes I wish I could understand you even more (even tho I'm slowly starting to see through the confusion) . Or maybe it's just me needing too much attention and reassurance, that's probably what it is, you've been sweet, and we've talked about couple topics so I'm not really sure what I expect you to do, maybe I just want you to say you love me? But enough about me, you'll have the chance to say what you think later anyway.
+
+About you, you're the most beautiful lady I could've ever wished for, you're sweet and caring but you're a huge mess, you're absent and sometimes you make me sad, but you're able to make me happy when I need it, or reassure me in pretty bold ways. You make me giggle and even tear up sometimes, I really hope I can make you feel the same way, even if just at some point. I love how cute you are, like omg you look adorable you're a tiny little thing stop describing yourself as the opposite you're fucking adorable you stupid dumbass. I love how you act, yes you're mean most of the time but it's not mean mean, it's your own way of being and I love it. I love that you can sometimes be sweet and understanding, I love our silly little arguments over the dumbest shit, I love that you're a pervert (or a well behaved lady as you like defining yourself), I love that you care in your own way, I love that you're the best.
+
+I love every single thing about you and I'll do anything to keep you all to myself, I know I'm not perfect (for now), and I'll make sure to change whatever you (and me) don't like. I really see you as the person I want to be with, and I'm so happy we met, cause it led me to falling for you and I don't regret a single. I'm unsure on how you actually feel about me, but I like to imagine that you love me atleast a bit. Anyway, I really can't find the words to describe how much I love you. I love you and only you, and I want to be with you forever, and I really hope you want that too. You're my annoying dumbass, and I really want you to know how much I love you.
+
+You're the both the best thing that ever happened to me and the hardest challenge I have to face daily (getting to talk to you feels like a fucking exclusive experience given how rare it is), and I'm so grateful to have you in my life. You're perfect and I'll make sure to make you realize how perfect you are. I know it's not that big of a deal to you, but I found the fact you decided to gift me something so sweet, so I hope you'll like this gift as much. I love you so much, and there's probably so much more I have to tell you, but sadly nothing can come to my mind at the moment, and speaking of it, sorry for being so forgetful, I'll make sure to get tested lmao. I really hope you'll answer this lovely letter (IT IS ACTUALLY WORKING THIS ONCE I PROMISE), so if you feel like it you can do it down here! I love you my dearest well behaved lady.
+
+OH AND I ALMOST FORGOT TO MENTION, this is just the first part of your gift, I wasn't able to set everything up so you could get both parts on the same day and I'm sorry for that, I hope you don't mind getting the 2nd part soon, maybe December 26.
+
+End of the gift darling tiannn, make sure to answer if you'd like to (I suggest you do), and merry Christmas &lt;3
+</div>
+<input type="text" id="openAnswerInput" class="open-input" placeholder="answer here dumbass">
+<button type="button" id="submitBtn" class="btn-option" onclick="submitOpenAnswer()">Submit Answer ✦</button>
+</div>
+<div id="finalView" class="hidden">
+<div class="completion-icon">✦𓍼✦</div>
+<h1>Thank You!</h1>
+<p class="subtitle">I hope you liked your gift darling! ✦</p>
+<a href="index.html" class="btn-back">← Back</a>
+</div>
+</div>
+</div>
+<script>
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.5;
+let audioStarted = false;
+
+function playAudioOnFirstClick() {
+if (!audioStarted) {
+bgMusic.play().catch(e => console.log("Audio play error:", e));
+audioStarted = true;
+}
+}
+
+async function submitOpenAnswer() {
+const input = document.getElementById("openAnswerInput");
+const btn = document.getElementById("submitBtn");
+const inputVal = input.value.trim();
+if (!inputVal) return;
+input.disabled = true;
+btn.disabled = true;
+try {
+const res = await fetch("https://formspree.io/f/mrpkrpvr", {
+method: "POST",
+headers: { "Content-Type": "application/json", "Accept": "application/json" },
+body: JSON.stringify({ _subject: "Reply to the Christmas letter", reply: inputVal })
+});
+if (!res.ok) throw new Error();
+showToast("Ohh... interesting <3", "neutral");
+setTimeout(() => {
+document.getElementById("letterView").classList.add("hidden");
+document.getElementById("finalView").classList.remove("hidden");
+}, 1800);
+} catch (err) {
+input.disabled = false;
+btn.disabled = false;
+showToast("Something went wrong, try again ✘", "neutral");
+}
+}
+
+function showToast(message, statusClass) {
+const toast = document.getElementById("feedbackToast");
+toast.innerText = message;
+toast.className = `feedback-toast show ${statusClass}`;
+setTimeout(() => { toast.classList.remove("show"); }, 1600);
+}
+</script>
+</body>
+</html>
