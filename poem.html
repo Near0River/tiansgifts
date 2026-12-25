@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tian's poem</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg, #f1f3f5 0%, #dee2e6 50%, #e9ecef 100%);
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+overflow-x: hidden;
+position: relative;
+color: #212529;
+}
+.bg-element {
+position: absolute;
+pointer-events: none;
+z-index: 0;
+color: #868e96;
+animation: floatSlow 8s infinite ease-in-out;
+filter: drop-shadow(0 2px 5px rgba(33, 37, 41, 0.15));
+}
+@keyframes floatSlow {
+0% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+50% { transform: translateY(-25px) rotate(10deg); opacity: 1; }
+100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+}
+.card-wrapper {
+position: relative;
+z-index: 10;
+max-width: 650px;
+width: 100%;
+padding: 4px;
+border-radius: 28px;
+background: linear-gradient(135deg, #ced4da, #adb5bd, #495057);
+box-shadow: 0 15px 35px rgba(33, 37, 41, 0.15), 0 0 20px rgba(173, 181, 189, 0.4);
+}
+.card {
+background: #ffffff;
+border-radius: 24px;
+padding: 45px 30px;
+text-align: center;
+position: relative;
+border: 1px solid rgba(33, 37, 41, 0.08);
+}
+.card::before, .card::after {
+content: "✦";
+position: absolute;
+font-size: 1.5rem;
+color: #495057;
+}
+.card::before { top: 12px; left: 16px; }
+.card::after { bottom: 12px; right: 16px; }
+h1 {
+font-family: 'Sacramento', cursive;
+font-size: 3.2rem;
+font-weight: 400;
+color: #212529;
+margin-bottom: 10px;
+line-height: 1.2;
+}
+.intro-msg {
+background: #f1f3f5;
+border-left: 4px solid #adb5bd;
+padding: 16px 20px;
+border-radius: 0 16px 16px 0;
+font-size: 0.95rem;
+line-height: 1.6;
+color: #212529;
+box-shadow: 0 2px 8px rgba(33, 37, 41, 0.05);
+text-align: left;
+margin-top: 15px;
+margin-bottom: 25px;
+}
+.poem-container {
+background: #f8f9fa;
+border: 2px solid #ced4da;
+border-radius: 18px;
+padding: 30px 25px;
+box-shadow: 0 4px 12px rgba(33, 37, 41, 0.05);
+text-align: left;
+margin-bottom: 30px;
+}
+.stanza {
+margin-bottom: 22px;
+font-size: 1.02rem;
+line-height: 1.8;
+color: #343a40;
+}
+.stanza:last-child {
+margin-bottom: 0;
+}
+.btn-back {
+display: inline-block;
+background: #343a40;
+color: #ffffff;
+padding: 14px 28px;
+font-size: 1rem;
+font-weight: 600;
+border-radius: 16px;
+text-decoration: none;
+transition: all 0.3s ease;
+box-shadow: 0 4px 10px rgba(52, 58, 64, 0.15);
+}
+.btn-back:hover {
+opacity: 0.9;
+transform: translateY(-2px);
+}
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop preload="auto">
+<source src="songs/cemeterygirl.mp3" type="audio/mpeg">
+</audio>
+<div class="bg-element" style="top: 8%; left: 6%; font-size: 32px; animation-duration: 9s;">‧₊˚✦‧₊˚</div>
+<div class="bg-element" style="top: 75%; left: 8%; font-size: 30px; animation-duration: 7s;">𓍼</div>
+<div class="bg-element" style="top: 15%; right: 8%; font-size: 32px; animation-duration: 8s;">✘</div>
+<div class="bg-element" style="top: 82%; right: 10%; font-size: 34px; animation-duration: 10s;">.✦.</div>
+<div class="card-wrapper">
+<div class="card">
+<h1>Tian's poem ✦</h1>
+<div class="intro-msg">
+Hello silly, here's the poem I wrote for you long ago, I don't know if you actually liked it back then, but I added it just in case you'd ever want to read it again &lt;3
+</div>
+<div class="poem-container">
+<div class="stanza">
+An immense soul in a world made of stone,<br>
+Tian, who gave everything, left all alone.<br>
+She crossed every border, she broke every line,<br>
+Just to heal someone else, to make their world alignment.<br>
+But she found only smoke, and promises thin,<br>
+Left behind in the dark where the shadows begin.
+</div>
+<div class="stanza">
+The first was a mirage, a chase through the years,<br>
+Running after a ghost, drowning in tears.<br>
+False hopes like a bait, then the silence so cold,<br>
+An abandonment story so cruelly retold.<br>
+Yet Tian does not regret that first endless race.
+</div>
+<div class="stanza">
+She loved past the limits of time and of space.<br>
+Then came the second, a master of lies,<br>
+Who kept her as a pawn under deceitful skies.<br>
+A piece on his board, while he secretly played<br>
+With the ghosts of his past, in the mess he had made.<br>
+Used and rejected, her spirit torn down,<br>
+Like an old, boring toy that is left on the ground.
+</div>
+<div class="stanza">
+Now Tian watches life from a distance away,<br>
+A spectator of shadows, of a muted display.<br>
+She, so beautiful, sensitive, and incredibly bright,<br>
+Adorably crazy, a beacon of light.<br>
+She gives perfect advice, so wise and so true,<br>
+Yet she can’t use those words for the pain she goes through.
+</div>
+<div class="stanza">
+She has closed up the doors, she has silenced the sound,<br>
+Her heart is locked tight so it cannot be found.<br>
+She keeps herself distant, she refuses to bind,<br>
+To protect the deep fractures they left in her mind.<br>
+She has stopped hoping now, she has stopped listening close<br>
+To the voice of her heart, where the agony rose.
+</div>
+<div class="stanza">
+But hear this now, Tian, you incredible soul,<br>
+your power to love was what made others whole.<br>
+You don’t deserve pain, and you don’t deserve less,<br>
+From those who used gold just to leave a deep mess.
+</div>
+<div class="stanza">
+You are beautiful, brilliant, and worth every grace,<br>
+Even if now you hide in a passionless space.
+</div>
+</div>
+<a href="index.html" class="btn-back">← Back</a>
+</div>
+</div>
+<script>
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.5;
+
+function startMusic() {
+bgMusic.play().then(() => {
+document.removeEventListener("pointerdown", startMusic);
+document.removeEventListener("keydown", startMusic);
+}).catch(() => {});
+}
+
+startMusic();
+document.addEventListener("pointerdown", startMusic);
+document.addEventListener("keydown", startMusic);
+</script>
+</body>
+</html>
