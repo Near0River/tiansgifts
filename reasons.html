@@ -128,6 +128,9 @@ transform: translateY(-2px);
 </style>
 </head>
 <body>
+<audio id="bgMusic" loop preload="auto">
+<source src="songs/cowboysandangels.mp3" type="audio/mpeg">
+</audio>
 <div class="bg-element" style="top: 8%; left: 6%; font-size: 32px; animation-duration: 9s;">‧₊˚✦‧₊˚</div>
 <div class="bg-element" style="top: 75%; left: 8%; font-size: 30px; animation-duration: 7s;">𓍼</div>
 <div class="bg-element" style="top: 15%; right: 8%; font-size: 32px; animation-duration: 8s;">✘</div>
@@ -166,5 +169,20 @@ transform: translateY(-2px);
 <a href="index.html" class="btn-back">← Back</a>
 </div>
 </div>
+<script>
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.5;
+
+function startMusic() {
+bgMusic.play().then(() => {
+document.removeEventListener("pointerdown", startMusic);
+document.removeEventListener("keydown", startMusic);
+}).catch(() => {});
+}
+
+startMusic();
+document.addEventListener("pointerdown", startMusic);
+document.addEventListener("keydown", startMusic);
+</script>
 </body>
 </html>
